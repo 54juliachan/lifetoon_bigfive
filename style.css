@@ -1,0 +1,50 @@
+:root {
+    --primary: #2563eb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+}
+
+body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; min-height: 100vh; }
+.app-container { width: 100%; max-width: 600px; padding: 20px; box-sizing: border-box; }
+
+.card { background: var(--card-bg); padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.hidden { display: none; }
+
+/* 答題進度條 */
+.progress-bar { background: #e2e8f0; height: 8px; border-radius: 4px; margin-bottom: 20px; overflow: hidden; }
+#progress-fill { background: var(--primary); width: 0%; height: 100%; transition: width 0.3s ease; }
+
+/* 選項按鈕 - 響應式 Grid */
+.options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 25px; }
+.opt-btn { padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px; background: none; cursor: pointer; font-size: 1rem; transition: all 0.2s; }
+.opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
+
+/* 結果卡片樣式 */
+.res-domain { border-bottom: 1px solid #eee; padding: 15px 0; }
+.res-domain h3 { margin: 0; display: flex; justify-content: space-between; }
+.badge { font-size: 0.8rem; padding: 4px 8px; border-radius: 4px; color: white; }
+.high { background: #dc2626; } .low { background: #2563eb; } .neutral { background: #64748b; }
+
+/* 平板以上尺寸調整 */
+@media (min-width: 768px) {
+    .app-container { padding-top: 60px; }
+    .opt-btn { font-size: 1.1rem; }
+}
+
+/* 讓文字顯示區塊有游標感 */
+#question-text {
+    display: inline-block;
+    border-right: 3px solid #2563eb; /* 游標顏色 */
+    padding-right: 5px;
+    min-height: 1.5em;
+}
+
+/* 游標閃爍動畫 */
+.cursor-blink {
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #2563eb; }
+}

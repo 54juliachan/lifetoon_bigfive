@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Five 五大人格測驗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <section id="intro-page" class="card fade-in">
+            <h1>五大人格特質測驗</h1>
+            <p>這是一份基於科學研究的性格評量，將分析您的：</p>
+            <ul>
+                <li><strong>神經質 (N)</strong>：情緒穩定性</li>
+                <li><strong>外向性 (E)</strong>：社交與能量</li>
+                <li><strong>開放性 (O)</strong>：好奇心與想像力</li>
+                <li><strong>宜人性 (A)</strong>：合作與同理心</li>
+                <li><strong>盡責性 (C)</strong>：自律與組織力</li>
+            </ul>
+            <button id="start-btn" class="btn primary">開始測驗</button>
+        </section>
+
+        <section id="question-page" class="card hidden">
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+            <p id="question-number">問題 1 / 120</p>
+            <h2 id="question-text">載入中...</h2>
+            <div class="options-grid">
+                <button class="opt-btn" data-value="1">1 非常不認同</button>
+                <button class="opt-btn" data-value="2">2 不認同</button>
+                <button class="opt-btn" data-value="3">3 中立</button>
+                <button class="opt-btn" data-value="4">4 認同</button>
+                <button class="opt-btn" data-value="5">5 非常認同</button>
+            </div>
+        </section>
+
+        <section id="result-page" class="card hidden">
+            <h1>測驗結果報告</h1>
+            <div id="results-container"></div>
+            <button onclick="location.reload()" class="btn secondary">重新測驗</button>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
